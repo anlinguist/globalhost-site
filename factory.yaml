@@ -1,0 +1,35 @@
+# factory.yaml — spec: https://github.com/anlinguist/globalhost/blob/main/docs/FACTORY-YAML.md
+# Only the default branch's copy counts, and agents can't edit it.
+# yaml-language-server: $schema=https://raw.githubusercontent.com/anlinguist/globalhost/main/schemas/factory.schema.json
+version: 1
+product: globalhost-site
+owners:
+  - { login: anlinguist, id: 47403803 }
+autonomy: L1
+
+git:
+  defaultBranch: main
+  baseBranch: main
+
+parts:
+  web:
+    path: .
+    profile: worker
+    # Each pull request is previewed as a Worker Preview of globalhost-site-preview, at
+    # https://globalhost-site-web-pr-<n>.globalhost.ai (factory ADR-0035 decision 5).
+    preview: { enabled: true }
+    release:
+      - adapter: cloudflare-workers
+        config:
+          worker: globalhost-site
+          healthUrl: https://globalhost.ai/api/health
+          wranglerConfig: wrangler.jsonc
+          assets: dist/public
+          build: { scripts: [build] }
+          deploySecret: projects/globalhost-factory/secrets/globalhost-site-worker-deploy
+
+limits:
+  maxConcurrentBuilders: 1
+  perRunUsd: 4
+  perRunMinutes: 45
+  dailyUsd: 20
