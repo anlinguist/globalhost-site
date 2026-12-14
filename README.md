@@ -69,6 +69,8 @@ npm run build
 npm test
 ```
 
+Dependencies are pinned exactly (`.npmrc` sets `save-exact`), and the lockfile is committed.
+
 The Worker redirects every host but `globalhost.ai` to production. To see the page with `npx wrangler dev`, put `GLOBALHOST_PREVIEW=1` in an untracked `.dev.vars`; or open `dist/public` with any static file server.
 
 Tests run in Node against `public/` with a fake assets binding, a fake email binding and a fake `fetch` for siteverify (`handle(request, env, deps)` is exported); no miniflare. `src/sanitize` is a copy of the factory's sanitizer (`anlinguist/globalhost`, `packages/sanitize`; its `NOTICE` carries the upstream MIT license), with its tests under `test/sanitize`.
